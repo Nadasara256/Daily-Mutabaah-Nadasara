@@ -481,6 +481,19 @@ g5:['Tetapan: tukar tarikh 1 Ramadan, bahasa, bunyi dan senarai amalan. Simpan f
 lang:['Bahasa','Language','언어'],
 gr_solat:['Solat','Prayers','예배'],gr_ibadah:['Ibadah Lain','Other Worship','기타 실천'],gr_zikir:['Zikir','Dhikr','지크르'],
 d_title:['Kumpulan Doa-doa','Collection of Du\'as','기도문 모음'],d_by:['By Tengku Sarah @ Nadasara','By Tengku Sarah @ Nadasara','By Tengku Sarah @ Nadasara'],d_openAll:['Buka semua','Open all','모두 열기'],d_closeAll:['Tutup semua','Close all','모두 닫기'],d_size:['Saiz tulisan','Text size','글자 크기'],d_n:['{0} doa','{0} du\'as','기도 {0}개'],
+pre_mode_set:['Paparan Harian & Mutabaah','Daily & Mutabaah view','일일·무타바아 화면'],pre_m_auto:['Auto (ikut tarikh)','Auto (by date)','자동 (날짜 기준)'],pre_m_pre:['Persediaan Ramadan','Ramadan preparation','라마단 준비'],pre_m_ram:['Planner Ramadan','Ramadan planner','라마단 플래너'],
+pre_rej_days:['Bilangan hari Rejab','Days in Rajab','라자브 일수'],pre_sya_days:['Bilangan hari Syaaban','Days in Sha\'ban','샤아반 일수'],pre_edit:['Senarai amalan Persediaan','Preparation deed list','준비 실천 목록'],
+m_rej:['Rejab','Rajab','라자브'],m_sya:['Syaaban','Sha\'ban','샤아반'],m_ram:['Ramadan','Ramadan','라마단'],pre_day:['{0} ke-{1}','{0} day {1}','{0} {1}일차'],
+pre_cd:['Kiraan detik','Countdown','카운트다운'],pre_cdN:['Ramadan tinggal {0} hari','{0} days to Ramadan','라마단까지 {0}일'],pre_cd1:['Ramadan bermula esok','Ramadan starts tomorrow','라마단이 내일 시작돼요'],pre_cdSub:['1 Ramadan · {0}','1 Ramadan · {0}','1 라마단 · {0}'],
+pre_early:['Rejab bermula dalam {0} hari','Rajab starts in {0} days','라자브 시작까지 {0}일'],g_puasa:['Puasa Sunat','Voluntary Fasting','자발적 단식'],g_psolat:['Solat Sunat','Voluntary Prayers','자발 예배'],
+pre_half:['Selepas 15 Syaaban, puasa sunat biasa dilarang (mazhab Syafie) kecuali yang sudah menjadi kebiasaan atau puasa qada.','After 15 Sha\'ban, ordinary voluntary fasting is discouraged in the Shafi\'i school unless it is your habit or a make-up fast.','샤피이 학파에서는 샤아반 15일 이후 일반 자발적 단식을 금하지만, 평소 습관이거나 대체 단식은 허용돼요.'],
+pre_qada_rem:['Baki qada: {0} hari','Make-up fasts left: {0}','남은 대체 단식: {0}일'],pre_qada_done:['sudah {0}','{0} done','{0}일 완료'],pre_qada_set:['Tetapkan','Set','설정'],pre_qada_sheet:['Qada puasa','Make-up fasts','대체 단식'],
+pre_qada_rem_f:['Baki hari qada','Make-up days left','남은 대체 일수'],pre_qada_done_f:['Sudah diqada','Already made up','완료한 일수'],
+pre_hint:['Ketik petak untuk tukar. Ketik nombor hari untuk buka Harian Persediaan.','Tap a cell to change it. Tap a day number to open the Preparation daily view.','칸을 눌러 바꾸세요. 날짜 숫자를 누르면 준비 일일 화면이 열려요.'],
+pre_hint2:['Ketik petak untuk tukar rekod Rejab/Syaaban.','Tap a cell to change the Rajab/Sha\'ban record.','칸을 눌러 라자브/샤아반 기록을 바꾸세요.'],
+p_puasa:['Puasa sunat hari ini','Voluntary fast today','오늘 자발적 단식'],p_qada:['Qada puasa Ramadan lalu','Make-up fast (last Ramadan)','지난 라마단 대체 단식'],p_rawatib:['Rawatib','Rawatib','라와티브'],
+p_tilawah:['Tilawah (muka surat)','Recitation (pages)','낭송 (쪽)'],p_sedekah:['Sedekah','Charity','기부'],p_mulk:['Surah Al-Mulk sebelum tidur','Surah Al-Mulk before sleep','잠들기 전 알물크 장'],
+g7:['Persediaan Ramadan: sebelum 1 Ramadan, Harian dan Mutabaah menunjukkan amalan Rejab & Syaaban. Pilih Rejab, Syaaban atau Ramadan di Mutabaah. Tukar paparan dalam Tetapan.','Ramadan preparation: before 1 Ramadan, Daily and Mutabaah show Rajab & Sha\'ban deeds. Pick Rajab, Sha\'ban or Ramadan in Mutabaah. Change the view in Settings.','라마단 준비: 1 라마단 전에는 일일과 무타바아에 라자브·샤아반 실천이 나와요. 무타바아에서 라자브, 샤아반, 라마단을 고르세요. 화면은 설정에서 바꿀 수 있어요.'],
 g6:['Doa: koleksi doa anda. Ketik tajuk untuk buka, dan ubah saiz tulisan jika perlu.','Du\'a: your own collection of du\'as. Tap a title to open it and change the text size if needed.','기도문: 나만의 기도문 모음이에요. 제목을 눌러 열고 필요하면 글자 크기를 바꾸세요.'],
 noBefore:['Belum bermula','Not started','시작 전']
 };
@@ -573,10 +586,10 @@ function defState(){
   var goals=[];for(var g=0;g<12;g++)goals.push({id:'g'+g,t:'',done:0});
   var l10=[];for(var l=1;l<=10;l++)l10.push({id:'l'+l,k:'l10_'+l,t:''});
   return {v:1,
-    ui:{tab:'h',day:0,dayAt:'',lang:'ms',theme:'auto',sfx:'on',vol:'med',kv:'list',info:''},
-    cfg:{start:'2027-02-08',days:30},
+    ui:{tab:'h',day:0,dayAt:'',lang:'ms',theme:'auto',sfx:'on',vol:'med',kv:'list',info:'',pday:0,pdayAt:'',mseg:'',msegAt:''},
+    cfg:{start:'2027-02-08',days:30,mode:'auto',rej:30,sya:29},
     items:defItems(),mo:defMo(),log:{},kh:[z30(),z30(),z30()],khn:{},
-    sch:sch,goals:goals,l10:l10,outfit:[{id:'o1',a:1,b:10,t:''},{id:'o2',a:11,b:20,t:''},{id:'o3',a:21,b:30,t:''}],
+    sch:sch,goals:goals,l10:l10,pre:{items:defPItems(),log:{},qada:{rem:0,done:0}},outfit:[{id:'o1',a:1,b:10,t:''},{id:'o2',a:11,b:20,t:''},{id:'o3',a:21,b:30,t:''}],
     meta:{lastBackup:0}};
 }
 function clone(o){return JSON.parse(JSON.stringify(o));}
@@ -592,6 +605,11 @@ function normalize(s){
   s.kh=s.kh.map(function(a){a=Array.isArray(a)?a.slice(0,30):[];while(a.length<30)a.push(0);return a;});
   ['sch','goals','l10','outfit'].forEach(function(k){if(!Array.isArray(s[k]))s[k]=d[k];});
   s.cfg.days=s.cfg.days===29?29:30;
+  s.cfg.mode=(s.cfg.mode==='pre'||s.cfg.mode==='ram')?s.cfg.mode:'auto';s.cfg.rej=s.cfg.rej===29?29:30;s.cfg.sya=s.cfg.sya===30?30:29;
+  if(!s.pre||typeof s.pre!=='object')s.pre=d.pre;
+  if(!Array.isArray(s.pre.items))s.pre.items=d.pre.items;
+  s.pre.log=s.pre.log&&typeof s.pre.log==='object'?s.pre.log:{};
+  s.pre.qada=Object.assign({rem:0,done:0},s.pre.qada||{});
   return s;
 }
 function loadState(){
@@ -890,8 +908,9 @@ function mCell(it,d,tdReal){
   return el('td',{class:d===tdReal?'td':''},el('button',{class:cls,'data-ns':'','aria-label':lab,onclick:onclick},h||txt));
 }
 function mutabaahView(){
+  var seg=msegVal();if(seg!=='m')return preMutabaahView(seg);
   var root=el('div'),rows=mItems(),n=cfg().days,tdR=realDay(),cd=curDay();
-  root.append(el('div',{class:'ch'},el('div',{class:'ic',style:'background:var(--pri-t);color:var(--pri)'},icon('grid')),el('h2',{text:T('m_title')})));
+  root.append(el('div',{class:'ch'},el('div',{class:'ic',style:'background:var(--pri-t);color:var(--pri)'},icon('grid')),el('h2',{text:T('m_title')})),msegEl());
   var thead=el('tr',null,el('th',{class:'nm',text:' '}));
   for(var d=1;d<=n;d++)(function(d){thead.append(el('th',{class:d===tdR?'td':''},el('button',{'aria-label':T('ramDay',d),onclick:function(){setDay(d);state.ui.tab='h';save();render();window.scrollTo(0,0);}},d)));})(d);
   var tb=el('tbody');
@@ -1143,7 +1162,7 @@ function langSheet(){
 function guideSheet(){
   openSheet(function(box,close){
     box.append(el('h3',{text:T('set_guide')}));
-    var ul=el('ul',{class:'guide'});['g1','g2','g3','g4','g5','g6'].forEach(function(k){ul.append(el('li',{text:T(k)}));});
+    var ul=el('ul',{class:'guide'});['g1','g2','g3','g4','g5','g6','g7'].forEach(function(k){ul.append(el('li',{text:T(k)}));});
     box.append(el('div',{class:'guide'},ul),el('div',{class:'acts'},el('button',{class:'btn pri',text:T('close'),onclick:close})));
   });
 }
@@ -1163,8 +1182,15 @@ function openSettings(){
     sd.addEventListener('change',function(){if(sd.value){cfg().start=sd.value;save(true);render();}});
     var dy=field(box,T('set_days'),'select',cfg().days,{options:[[30,T('d30')],[29,T('d29')]]});
     dy.addEventListener('change',function(){cfg().days=+dy.value;save(true);render();});
+    var md=field(box,T('pre_mode_set'),'select',cfg().mode,{options:[['auto',T('pre_m_auto')],['pre',T('pre_m_pre')],['ram',T('pre_m_ram')]]});
+    md.addEventListener('change',function(){cfg().mode=md.value;save(true);render();});
+    var rj=field(box,T('pre_rej_days'),'select',cfg().rej,{options:[[29,T('d29')],[30,T('d30')]]});
+    rj.addEventListener('change',function(){cfg().rej=+rj.value;save(true);render();});
+    var sy=field(box,T('pre_sya_days'),'select',cfg().sya,{options:[[29,T('d29')],[30,T('d30')]]});
+    sy.addEventListener('change',function(){cfg().sya=+sy.value;save(true);render();});
     box.append(el('hr'));
     box.append(el('div',{class:'acts'},el('button',{class:'btn',onclick:function(){close();editorSheet();}},icon('list'),T('set_items')),el('button',{class:'btn',onclick:function(){close();openBackup();}},icon('save'),T('set_bak'))));
+    box.append(el('div',{class:'acts'},el('button',{class:'btn',onclick:function(){close();peditorSheet();}},icon('list'),T('pre_edit'))));
     box.append(el('div',{class:'acts'},el('button',{class:'btn',onclick:function(){close();guideSheet();}},icon('help'),T('set_guide')),el('button',{class:'btn bad',text:T('set_reset'),onclick:function(){close();confirmSheet(T('reset_conf'),T('set_reset'),function(){state=defState();save(true);applyTheme();render();SFX.del();},true);}})));
     box.append(el('p',{class:'small muted',style:'margin-top:12px',text:T('about_t')}),el('div',{class:'cred',text:T('credit')}));
     box.append(el('div',{class:'acts'},el('button',{class:'btn pri',text:T('close'),onclick:close})));
@@ -1269,6 +1295,243 @@ function itemSheet(it){
   });
 }
 
+/* ---------- PERSEDIAAN RAMADAN (Rejab & Syaaban) ---------- */
+var PGR=['puasa','solat','quran','zikir','ibadah'],ICG={puasa:'sun',solat:'pray',quran:'book',zikir:'zikir',ibadah:'mosque'};
+function defPItems(){return [
+ mk('puasa','puasa',1,1,{us:1}),mk('qada','puasa',1,1,{us:1,vir:'qd'}),
+ mk('tahajud','solat',1,1,{us:1}),mk('duha','solat',1,1,{us:1}),mk('hajat','solat',1,0,{us:1}),mk('rawatib','solat',1,1,{us:1}),
+ mk('tilawah','quran',1,1,{ty:'n',tg:5,st:1,us:1}),
+ mk('istighfar','zikir',1,1,{ty:'n',tg:100,st:10}),mk('selawat','zikir',1,1,{ty:'n',tg:1000,st:100}),
+ mk('sedekah','ibadah',1,1),mk('mulk','ibadah',1,0),mk('kahfi','ibadah',1,1,{fri:1})
+];}
+function pN(){return cfg().rej+cfg().sya;}
+function pStart(){return addDays(cfg().start,-pN());}
+function pDate(P){return addDays(pStart(),P-1);}
+function pReal(){return diffDays(pStart(),today())+1;}
+function preActive(){var m=cfg().mode;return m==='pre'||(m!=='ram'&&realDay()<1);}
+function pCur(){var u=state.ui;if(u.pday&&u.pdayAt===today())return clamp(u.pday,1,pN());return clamp(pReal(),1,pN());}
+function pGoDay(P){state.ui.pday=clamp(P,1,pN());state.ui.pdayAt=today();save();}
+function pMonth(P){return P<=cfg().rej?'r':'s';}
+function pDom(P){return P<=cfg().rej?P:P-cfg().rej;}
+function pIsFri(P){return parse(pDate(P)).getDay()===5;}
+function PL(P){var k=pDate(P),l=state.pre.log[k];if(!l){l=state.pre.log[k]={v:{},uz:0,note:''};}if(!l.v)l.v={};return l;}
+function pval(P,id){var l=state.pre.log[pDate(P)];return l&&l.v&&l.v[id]||0;}
+function psetRaw(P,id,x){var l=PL(P);if(!x)delete l.v[id];else l.v[id]=x;}
+function pIsUz(P){var l=state.pre.log[pDate(P)];return !!(l&&l.uz);}
+function pName(it){if(it.n)return it.n;if(D['p_'+it.id])return T('p_'+it.id);if(D['i_'+it.id])return T('i_'+it.id);return it.id;}
+function pSkipped(it,P){return !!((it.us&&pIsUz(P))||(it.fri&&!pIsFri(P)));}
+function pDone(it,P){var v=pval(P,it.id);return it.ty==='n'?v>=Math.max(1,it.tg):v===1;}
+function pGrp(g){return state.pre.items.filter(function(it){return it.g===g;});}
+function pgKey(g){return g==='puasa'?'g_puasa':g==='solat'?'g_psolat':'g_'+g;}
+function pSetVal(P,it,x){
+  var old=pval(P,it.id),q=state.pre.qada;
+  if(it.vir==='qd'){
+    if(old!==1&&x===1){if(q.rem>0)q.rem--;q.done++;}
+    else if(old===1&&x!==1){if(q.done>0){q.done--;q.rem++;}}
+  }
+  psetRaw(P,it.id,x);
+}
+function pStats(P){var done=0,total=0;state.pre.items.forEach(function(it){if(pSkipped(it,P)||(it.fri&&!pIsFri(P)))return;total++;if(pDone(it,P))done++;});return {done:done,total:total,pct:total?done/total:0};}
+function pAfter(P,before){save(true);render();var s=pStats(P);if(before<1&&s.pct>=1&&s.total>0)SFX.done();}
+function pToggle(P,it){var b=pStats(P).pct,v=pval(P,it.id);pSetVal(P,it,v===1?0:1);v===1?SFX.untick():SFX.tick();pAfter(P,b);}
+function pAdd(P,it,delta){
+  var b=pStats(P).pct,v=pval(P,it.id),n=clamp(v+delta,0,999999);psetRaw(P,it.id,n);
+  if(delta>0){if(n>=it.tg&&v<it.tg)SFX.done();else SFX.tick();}else SFX.untick();pAfter(P,b);
+}
+function pCountSheet(P,it){
+  openSheet(function(box,close){
+    box.append(el('h3',{text:pName(it)}));
+    var inp=field(box,T('setCount'),'number',pval(P,it.id)||'',{im:'numeric'});
+    box.append(el('div',{class:'acts'},el('button',{class:'btn',text:T('cancel'),onclick:close}),el('button',{class:'btn pri',text:T('save'),onclick:function(){
+      var n=clamp(parseInt(inp.value,10)||0,0,999999),b=pStats(P).pct;psetRaw(P,it.id,n);close();pAfter(P,b);}})));
+    setTimeout(function(){inp.focus();inp.select();},80);
+  });
+}
+function pSetUz(P,on){PL(P).uz=on?1:0;on?SFX.confirm():SFX.tap();save(true);render();}
+function pStreak(P){var n=0;while(P>=1&&pIsUz(P)){n++;P--;}return n;}
+function pChk(P,it){
+  var on=pval(P,it.id)===1,off=pSkipped(it,P);
+  return el('button',{class:'it'+(on?' on':'')+(off?' off':''),'data-ns':'',disabled:off?true:null,'aria-pressed':on?'true':'false',onclick:function(){pToggle(P,it);}},
+    el('span',{class:'bx'},icon('check')),el('span',{class:'nm',text:pName(it)}));
+}
+function pCnt(P,it){
+  var v=pval(P,it.id),tg=Math.max(1,it.tg),on=v>=tg,off=pSkipped(it,P),st=Math.max(1,it.st||1);
+  return el('div',{class:'cnt'+(on?' on':'')+(off?' off':'')},
+    el('div',{class:'t'},el('span',{class:'nm',text:pName(it)}),el('button',{class:'v','data-ns':'',onclick:function(){pCountSheet(P,it);}},v+' / '+tg)),
+    el('div',{class:'bar'},el('i',{style:'width:'+Math.min(100,v/tg*100)+'%'})),
+    el('div',{class:'a'},
+      el('button',{class:'btn sm','data-ns':'','aria-label':'-'+st,onclick:function(){pAdd(P,it,-st);}},'−'+st),
+      el('button',{class:'btn sm pri','data-ns':'',style:'flex:1','aria-label':'+'+st,onclick:function(){pAdd(P,it,st);}},'+'+st)));
+}
+function pQadaBox(){
+  var q=state.pre.qada;
+  return el('div',{class:'cnt',style:'background:var(--soft);margin-top:8px'},el('div',{class:'t'},
+    el('span',{class:'nm'},el('b',{text:T('pre_qada_rem',q.rem)})),el('span',{class:'pill ok',text:T('pre_qada_done',q.done)}),
+    el('button',{class:'btn sm','data-ns':'',text:T('pre_qada_set'),onclick:function(){SFX.tap();pQadaSheet();}})));
+}
+function pQadaSheet(){
+  openSheet(function(box,close){
+    var q=state.pre.qada;box.append(el('h3',{text:T('pre_qada_sheet')}));
+    var r=field(box,T('pre_qada_rem_f'),'number',q.rem,{im:'numeric'}),d=field(box,T('pre_qada_done_f'),'number',q.done,{im:'numeric'});
+    box.append(el('div',{class:'acts'},el('button',{class:'btn',text:T('cancel'),onclick:close}),el('button',{class:'btn pri',text:T('save'),onclick:function(){
+      q.rem=clamp(parseInt(r.value,10)||0,0,999);q.done=clamp(parseInt(d.value,10)||0,0,999);close();save(true);render();}})));
+  });
+}
+function pJumpSheet(){
+  openSheet(function(box,close){
+    box.append(el('h3',{text:T('jumpDay')}));
+    var cur=pCur(),rp=pReal();
+    [['r',cfg().rej,0],['s',cfg().sya,cfg().rej]].forEach(function(m){
+      box.append(el('h4',{text:T(m[0]==='r'?'m_rej':'m_sya'),style:'margin:8px 0 6px'}));
+      var g=el('div',{class:'dg'});
+      for(var d=1;d<=m[1];d++)(function(d){var P=d+m[2];g.append(el('button',{class:(P===cur?'cur':'')+(P===rp?' td':''),text:d,onclick:function(){close();pGoDay(P);render();window.scrollTo(0,0);}}));})(d);
+      box.append(g);
+    });
+    box.append(el('div',{class:'acts'},el('button',{class:'btn',text:T('today'),onclick:function(){close();state.ui.pday=0;save();render();}}),el('button',{class:'btn',text:T('close'),onclick:close})));
+  });
+}
+function pDayHead(P){
+  return el('div',{class:'dh'},
+    el('button',{class:'ib nv','aria-label':T('prev'),disabled:P<=1?true:null,onclick:function(){pGoDay(P-1);render();}},icon('left')),
+    el('button',{class:'mid',onclick:pJumpSheet},el('b',{text:T('pre_day',T(pMonth(P)==='r'?'m_rej':'m_sya'),pDom(P))}),el('span',{text:fmtD(pDate(P),{weekday:'long',day:'numeric',month:'long',year:'numeric'})})),
+    el('button',{class:'ib nv','aria-label':T('next'),disabled:P>=pN()?true:null,onclick:function(){pGoDay(P+1);render();}},icon('right')));
+}
+function pGroupCard(P,g){
+  var its=pGrp(g).filter(function(it){return !(it.fri&&!pIsFri(P));});
+  if(!its.length)return null;
+  var act=its.filter(function(it){return !pSkipped(it,P);});
+  var c=el('div',{class:'card'},cardHead(ICG[g],T(pgKey(g)),act.filter(function(it){return pDone(it,P);}).length+'/'+act.length));
+  var chk=its.filter(function(it){return it.ty!=='n';}),cn=its.filter(function(it){return it.ty==='n';});
+  if(g==='solat'){var gr=el('div',{class:'chips2'});chk.forEach(function(it){gr.append(pChk(P,it));});if(chk.length)c.append(gr);}
+  else{var l=el('div',{class:'list'});chk.forEach(function(it){l.append(pChk(P,it));});if(chk.length)c.append(l);}
+  if(cn.length){var l2=el('div',{class:'list',style:chk.length?'margin-top:8px':null});cn.forEach(function(it){l2.append(pCnt(P,it));});c.append(l2);}
+  if(its.some(function(it){return it.vir==='qd';}))c.append(pQadaBox());
+  return c;
+}
+function preHarianView(){
+  var P=pCur(),uz=pIsUz(P),root=el('div'),rp=pReal();
+  root.append(pDayHead(P));
+  if(rp<1)root.append(el('div',{class:'warn',text:T('pre_early',1-rp)}));
+  var cdd=diffDays(today(),cfg().start);
+  if(cdd>=1)root.append(el('div',{class:'card now'},el('span',{text:T('pre_cd')}),el('b',{text:cdd===1?T('pre_cd1'):T('pre_cdN',cdd)}),el('span',{text:T('pre_cdSub',fmtD(cfg().start,{day:'numeric',month:'long',year:'numeric'}))})));
+  var hs=pStats(P);
+  root.append(el('div',{class:'card hero'},ringEl(hs.pct),el('div',{class:'tx'},el('b',{text:T('progress',hs.done,hs.total)}),el('span',{text:fmtD(pDate(P),{day:'numeric',month:'short'})+' · '+T('pre_day',T(pMonth(P)==='r'?'m_rej':'m_sya'),pDom(P))}))));
+  if(P>cfg().rej+15)root.append(el('div',{class:'warn',text:T('pre_half')}));
+  var n=pStreak(P);
+  root.append(el('div',{class:'card uzcard'+(uz?' uzon':'')},el('div',{class:'tx'},el('b',{text:uz?T('uzurN',n):T('uzur')}),el('span',{text:uz?T('uzurSub'):T('uzurOffSub')})),
+    el('button',{class:'sw'+(uz?' on':''),role:'switch','aria-checked':uz?'true':'false','aria-label':T('uzur'),'data-ns':'',onclick:function(){pSetUz(P,!uz);}})));
+  PGR.forEach(function(g){var c=pGroupCard(P,g);if(c)root.append(c);});
+  var nc=el('div',{class:'card'},cardHead('note',T('g_nota')));
+  var ta=el('textarea',{class:'note',placeholder:T('notePh'),value:(state.pre.log[pDate(P)]&&state.pre.log[pDate(P)].note)||''});
+  ta.addEventListener('input',function(){PL(P).note=ta.value;save();});
+  nc.append(ta);root.append(nc);
+  root.append(el('button',{class:'btn ghost full',onclick:peditorSheet},icon('list'),T('pre_edit')));
+  return root;
+}
+/* ---- Mutabaah: Rejab / Syaaban / Ramadan ---- */
+function msegVal(){var u=state.ui;if(u.msegAt===today()&&(u.mseg==='r'||u.mseg==='s'||u.mseg==='m'))return u.mseg;return preActive()?pMonth(pCur()):'m';}
+function msegEl(){
+  var cur=msegVal(),nm={r:'m_rej',s:'m_sya',m:'m_ram'};
+  return el('div',{class:'seg'},['r','s','m'].map(function(k){return el('button',{class:cur===k?'on':'',text:T(nm[k]),onclick:function(){state.ui.mseg=k;state.ui.msegAt=today();mwScroll=null;save();render();}});}));
+}
+function pItemScore(it,P){var v=pval(P,it.id);if(it.ty==='n')return Math.min(1,v/Math.max(1,it.tg));return v===1?1:0;}
+function pDayPct(P){var tot=0,sum=0;state.pre.items.forEach(function(it){if(!it.m||pSkipped(it,P)||(it.fri&&!pIsFri(P)))return;tot++;sum+=pItemScore(it,P);});return tot?sum/tot:null;}
+function pHasAny(P){var l=state.pre.log[pDate(P)];return !!(l&&(Object.keys(l.v||{}).length||l.uz));}
+function pCell(it,P,rp){
+  var cls='c',h=null,txt='',lab=pName(it)+' '+P,td=P===rp?'td':'';
+  if(pSkipped(it,P)){
+    if(it.us&&pIsUz(P))return el('td',{class:td},el('button',{class:'c uz',disabled:true,'aria-label':lab},'–'));
+    return el('td',{class:td},el('button',{class:'c dis',disabled:true,'aria-label':lab},'·'));
+  }
+  var onclick;
+  if(it.ty==='n'){var v=pval(P,it.id);if(v){txt=fmtK(v);cls+=v>=it.tg?' ok':' nb';}onclick=function(){pCountSheet(P,it);};}
+  else{
+    var x=pval(P,it.id);
+    if(x===1){cls+=' ok';h=icon('check');}else if(x===-1){cls+=' no';h=icon('x');}
+    onclick=function(){var nx=x===0?1:(x===1?-1:0);pSetVal(P,it,nx);nx===1?SFX.tick():SFX.untick();save(true);render();};
+  }
+  return el('td',{class:td},el('button',{class:cls,'data-ns':'','aria-label':lab,onclick:onclick},h||txt));
+}
+function preMutabaahView(seg){
+  var root=el('div'),rows=state.pre.items.filter(function(it){return it.m;}),off=seg==='r'?0:cfg().rej,n=seg==='r'?cfg().rej:cfg().sya,rp=pReal(),act=preActive();
+  root.append(el('div',{class:'ch'},el('div',{class:'ic',style:'background:var(--pri-t);color:var(--pri)'},icon('grid')),el('h2',{text:T('m_title')})),msegEl());
+  var thead=el('tr',null,el('th',{class:'nm',text:' '}));
+  for(var d=1;d<=n;d++)(function(d){var P=d+off;thead.append(el('th',{class:P===rp?'td':''},el('button',{'aria-label':T('pre_day',T(seg==='r'?'m_rej':'m_sya'),d),disabled:act?null:true,onclick:function(){pGoDay(P);state.ui.tab='h';save();render();window.scrollTo(0,0);}},d)));})(d);
+  var tb=el('tbody');
+  rows.forEach(function(it){
+    var tr=el('tr',null,el('td',{class:'nm',text:pName(it)}));
+    for(var d=1;d<=n;d++)tr.append(pCell(it,d+off,rp));
+    tb.append(tr);
+  });
+  var dom=rp>off&&rp<=off+n?rp-off:1;
+  root.append(el('div',{class:'mw',id:'mw','data-sl':String(Math.max(0,(dom-1)*36-80))},el('table',{class:'mt'},el('thead',null,thead),tb)));
+  if(!rows.length)root.append(el('p',{class:'muted',style:'padding:12px',text:T('ed_none')}));
+  var lg=el('div',{class:'lg'});
+  lg.append(el('span',null,el('b',{style:'color:var(--grn)',text:'✓'}),T('lg_ok')),el('span',null,el('b',{style:'color:var(--ter)',text:'✗'}),T('lg_no')),el('span',null,el('b',{style:'color:var(--pri)',text:'12'}),T('lg_n')),el('span',null,el('b',{text:'–'}),T('lg_uz')),el('span',null,el('b',{text:'□'}),T('lg_bl')));
+  root.append(lg,el('p',{class:'small muted',style:'margin:0 2px 4px',text:T(act?'pre_hint':'pre_hint2')}));
+  var td=clamp(rp,1,pN()),tdp=pDayPct(td),wk=[],all=[];
+  for(var k=Math.max(1,td-6);k<=td;k++){var p=pDayPct(k);if(p!=null&&pHasAny(k))wk.push(p);}
+  for(var k2=1;k2<=td;k2++){var p2=pDayPct(k2);if(p2!=null&&pHasAny(k2))all.push(p2);}
+  function av(a){return a.length?a.reduce(function(x,y){return x+y;},0)/a.length:null;}
+  root.append(el('div',{class:'sums'},
+    el('div',{class:'stat'},el('b',{text:pctTxt(tdp)}),el('span',{text:T('m_today')})),
+    el('div',{class:'stat'},el('b',{text:pctTxt(av(wk))}),el('span',{text:T('m_week')})),
+    el('div',{class:'stat'},el('b',{text:pctTxt(av(all))}),el('span',{text:T('m_avg')}))));
+  return root;
+}
+/* ---- editor for the preparation deed list ---- */
+function pMove(it,dir){
+  var a=state.pre.items,idx=a.indexOf(it),j=idx+dir;
+  while(j>=0&&j<a.length&&a[j].g!==it.g)j+=dir;
+  if(j<0||j>=a.length)return;
+  var o=a[j];a[j]=it;a[idx]=o;
+}
+function peditorSheet(){
+  openSheet(function(box,close,refresh){
+    box.append(el('h3',{text:T('pre_edit')}),el('p',{class:'small muted',style:'margin-bottom:6px',text:T('ed_hint')}));
+    PGR.forEach(function(g){
+      var members=pGrp(g);if(!members.length)return;
+      box.append(el('p',{class:'small muted',style:'margin:8px 0 2px;font-weight:600',text:T(pgKey(g))}));
+      members.forEach(function(it){
+        box.append(el('div',{class:'ei'},
+          el('button',{class:'nm',onclick:function(){close();pItemSheet(it);}},pName(it)),
+          el('button',{class:'tg'+(it.m?' on':''),'data-ns':'',text:'M',onclick:function(){it.m=it.m?0:1;save(true);render();refresh();}}),
+          el('button',{class:'ib','aria-label':T('ed_up'),onclick:function(){pMove(it,-1);save(true);render();refresh();}},icon('up')),
+          el('button',{class:'ib','aria-label':T('ed_dn'),onclick:function(){pMove(it,1);save(true);render();refresh();}},icon('down'))));
+      });
+    });
+    box.append(el('p',{class:'small muted',style:'margin:6px 0',text:'M = '+T('ed_showM')}));
+    box.append(el('div',{class:'acts'},el('button',{class:'btn pri',onclick:function(){close();pItemSheet(null);}},icon('plus'),T('ed_add'))));
+    box.append(el('div',{class:'acts'},el('button',{class:'btn bad',text:T('ed_reset'),onclick:function(){close();confirmSheet(T('ed_reset_conf'),T('ed_reset'),function(){state.pre.items=defPItems();save(true);render();},true);}}),el('button',{class:'btn',text:T('close'),onclick:close})));
+  });
+}
+function pItemSheet(it){
+  var isNew=!it,x=it||mk(uid(),'ibadah',1,1,{});
+  openSheet(function(box,close){
+    box.append(el('h3',{text:isNew?T('ed_add'):T('ed_edit')}));
+    var nm=field(box,T('ed_name'),'text',isNew?'':pName(x));
+    var special=!!x.vir;
+    var gr=special?null:field(box,T('ed_group'),'select',x.g,{options:PGR.map(function(g){return [g,T(pgKey(g))];})});
+    var ty=special?null:field(box,T('ed_type'),'select',x.ty,{options:[['c',T('ed_check')],['n',T('ed_count')]]});
+    var tg=special?null:field(box,T('ed_target'),'number',x.tg||100,{im:'numeric'});
+    var st=special?null:field(box,T('ed_step'),'number',x.st||10,{im:'numeric'});
+    function sync(){if(!ty)return;var n=ty.value==='n';tg.parentNode.style.display=n?'':'none';st.parentNode.style.display=n?'':'none';}
+    if(ty){ty.addEventListener('change',sync);sync();}
+    var flags={};
+    function chk(key,label,v){var c=el('input',{type:'checkbox',checked:v?true:null,style:'width:22px;height:22px;accent-color:var(--pri)'});flags[key]=c;box.append(el('label',{class:'sr'},c,el('span',{class:'tx',text:label})));}
+    chk('m',T('ed_showM'),x.m);chk('us',T('ed_uz'),x.us);chk('fri',T('ed_fri'),x.fri);
+    var err=el('div',{class:'err'});box.append(err);
+    box.append(el('div',{class:'acts'},el('button',{class:'btn',text:T('cancel'),onclick:close}),el('button',{class:'btn pri',text:T('save'),onclick:function(){
+      var name=nm.value.trim();if(!name){err.textContent=T('ed_name');return;}
+      if(isNew||name!==pName(x))x.n=name;
+      if(!special){x.g=gr.value;x.ty=ty.value;x.tg=x.ty==='n'?Math.max(1,parseInt(tg.value,10)||1):0;x.st=x.ty==='n'?Math.max(1,parseInt(st.value,10)||1):0;}
+      x.h=1;x.m=flags.m.checked?1:0;x.us=flags.us.checked?1:0;x.fri=flags.fri.checked?1:0;
+      if(isNew)state.pre.items.push(x);
+      close();save(true);render();peditorSheet();}})));
+    if(!isNew&&!special)box.append(el('div',{class:'acts'},el('button',{class:'btn bad',text:T('del'),onclick:function(){close();withUndo(T('del'),function(){state.pre.items=state.pre.items.filter(function(y){return y!==x;});});}})));
+  });
+}
+
 /* ---------- shell ---------- */
 var LOGO='<svg viewBox="0 0 120 120" class="logo" aria-hidden="true"><defs><mask id="cmh"><rect width="120" height="120" fill="#fff"/><circle cx="74" cy="42" r="26" fill="#000"/></mask></defs><rect width="120" height="120" rx="28" fill="#3F4A9E"/><circle cx="48" cy="62" r="34" fill="#F2B632" mask="url(#cmh)"/><path d="M70 30l3 6.5 6.5 3-6.5 3-3 6.5-3-6.5-6.5-3 6.5-3z" fill="#F2B632"/><line x1="94" y1="8" x2="94" y2="58" stroke="#fff" stroke-width="3"/><rect x="86" y="56" width="16" height="7" rx="3.5" fill="#fff"/><rect x="82" y="62" width="24" height="34" rx="9" fill="#fff"/><rect x="91.5" y="67" width="5" height="24" rx="2.5" fill="#3F4A9E"/></svg>';
 function applyTheme(){
@@ -1297,13 +1560,13 @@ function render(){
   var y=window.scrollY,tab=state.ui.tab,main=$('main');
   var old=$('mw');if(old)mwScroll={l:old.scrollLeft,t:old.scrollTop};
   applyTheme();renderHeader();
-  var v=tab==='m'?mutabaahView():tab==='k'?khatamView():tab==='d'?doaView():tab==='i'?infoView():harianView();
+  var v=tab==='m'?mutabaahView():tab==='k'?khatamView():tab==='d'?doaView():tab==='i'?infoView():(preActive()?preHarianView():harianView());
   var cr=T('credit');if(!Array.prototype.some.call(v.querySelectorAll('.cred'),function(c){return c.textContent===cr;}))v.append(el('div',{class:'cred',text:cr}));
   main.textContent='';main.append(v);
   /* backup reminder on Harian */
   if(tab==='h'){
     var lb=state.meta.lastBackup,days=lb?Math.floor((Date.now()-lb)/864e5):null,rd=realDay();
-    if(rd>=1&&rd<=cfg().days&&(lb?days>=7:Object.keys(state.log).length>0)){
+    if(((rd>=1&&rd<=cfg().days)||preActive())&&(lb?days>=7:(Object.keys(state.log).length>0||Object.keys(state.pre.log).length>0))){
       var w=el('div',{class:'warn',style:'cursor:pointer',onclick:openBackup,text:lb?T('bak_warn',days):T('bak_none')});
       var vv=main.firstChild;vv.insertBefore(w,vv.children[2]||null);
     }
@@ -1312,6 +1575,7 @@ function render(){
   var mw=$('mw');
   if(mw){
     if(lastTab==='m'&&mwScroll){mw.scrollLeft=mwScroll.l;mw.scrollTop=mwScroll.t;}
+    else if(mw.getAttribute('data-sl')!=null){mw.scrollLeft=+mw.getAttribute('data-sl');}
     else{var td=realDay(),c=clamp(td>=1&&td<=cfg().days?td:curDay(),1,cfg().days);mw.scrollLeft=Math.max(0,(c-1)*36-80);}
   }
   lastTab=tab;
