@@ -1,7 +1,7 @@
 {
-  "name": "Ramadan Planner",
-  "short_name": "Ramadan",
-  "description": "Perancang Ramadan luar talian: harian, mutabaah amal dan khatam Al-Quran.",
+  "name": "Daily Mutabaah",
+  "short_name": "Mutabaah",
+  "description": "Mutabaah amal harian luar talian sepanjang tahun, dengan mod khas Ramadan.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
