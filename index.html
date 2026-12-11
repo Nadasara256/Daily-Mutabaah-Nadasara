@@ -236,6 +236,7 @@ table.mt{border-collapse:separate;border-spacing:0;font-size:12.5px}
 .dr .ar{font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif;line-height:2.15;text-align:center;overflow-wrap:anywhere}
 .dr .ms{line-height:1.7;color:var(--ink);text-align:left;background:var(--soft);border-radius:12px;padding:10px 12px}
 .dr .rf{font-size:11.5px;color:var(--ros);text-align:center;margin-top:2px;font-weight:600}
+.tiles .tile:last-child:nth-child(odd){grid-column:1/-1}
 
 </style>
 </head>
@@ -1033,7 +1034,7 @@ function nowBlock(){
 function backBtn(){return el('button',{class:'back',onclick:function(){state.ui.info='';save();render();window.scrollTo(0,0);}},icon('left'),T('tab_i'));}
 function infoView(){
   var v=state.ui.info;
-  if(v==='sch')return schView();if(v==='goals')return goalsView();if(v==='l10')return l10View();if(v==='outfit')return outfitView();
+  if(v==='sch')return schView();if(v==='goals')return goalsView();if(v==='l10')return l10View();
   var root=el('div'),nb=nowBlock();
   var now=el('div',{class:'card now'},el('span',{text:T('i_now')}));
   if(nb.cur){now.append(el('b',{text:schText(nb.cur)}),el('span',{text:nb.cur.tm+(nb.nx?'  →  '+nb.nx.tm+' '+schText(nb.nx):'')}));}
@@ -1045,7 +1046,6 @@ function infoView(){
   tile('','clock',T('i_sch'),function(){state.ui.info='sch';save();render();window.scrollTo(0,0);});
   tile('t2','target',T('i_goals'),function(){state.ui.info='goals';save();render();window.scrollTo(0,0);});
   tile('t3','star',T('i_l10'),function(){state.ui.info='l10';save();render();window.scrollTo(0,0);});
-  tile('t4','shirt',T('i_outfit'),function(){state.ui.info='outfit';save();render();window.scrollTo(0,0);});
   tile('t5','gear',T('i_set'),openSettings);
   tile('','save',T('i_bak'),openBackup);
   root.append(tiles);
@@ -1130,22 +1130,6 @@ function editL10(x){
   listSheet(T('l10deeds'),function(box){return {t:field(box,T('sch_text'),'textarea',x.t||(x.k?T(x.k):''))};},
     function(f){var v=f.t.value.trim();if(!v)return T('sch_text');if(v!==(x.t||(x.k?T(x.k):'')))x.t=v;if(isNew)state.l10.push(x);return '';},
     isNew?null:function(){withUndo(T('del'),function(){state.l10=state.l10.filter(function(y){return y!==x;});});});
-}
-function outfitView(){
-  var root=el('div');root.append(backBtn());
-  root.append(el('div',{class:'ch'},el('div',{class:'ic',style:'background:var(--ter-t);color:var(--ter)'},icon('shirt')),el('h2',{text:T('i_outfit')})));
-  var c=el('div',{class:'card'});
-  state.outfit.slice().sort(function(a,b){return a.a-b.a;}).forEach(function(x){
-    c.append(el('button',{class:'li',onclick:function(){editOutfit(x);}},el('span',{class:'tm',style:'min-width:74px',text:T('out_days',x.a,x.b)}),el('span',{class:'tx'+(x.t?'':' ph'),text:x.t||T('out_ph')}),icon('pen')));
-  });
-  root.append(c,el('button',{class:'btn ghost full',onclick:function(){editOutfit(null);}},icon('plus'),T('out_add')));
-  return root;
-}
-function editOutfit(x){
-  var isNew=!x;if(isNew)x={id:uid(),a:1,b:cfg().days,t:''};
-  listSheet(T('i_outfit'),function(box){return {a:field(box,T('out_from'),'number',x.a,{im:'numeric'}),b:field(box,T('out_to'),'number',x.b,{im:'numeric'}),t:field(box,T('out_text'),'textarea',x.t)};},
-    function(f){var a=parseInt(f.a.value,10),b=parseInt(f.b.value,10);if(!(a>=1&&b>=a))return T('out_from')+' / '+T('out_to');x.a=a;x.b=b;x.t=f.t.value.trim();if(isNew)state.outfit.push(x);return '';},
-    isNew?null:function(){withUndo(T('del'),function(){state.outfit=state.outfit.filter(function(y){return y!==x;});});});
 }
 /* ---------- settings / editor / backup ---------- */
 function langSheet(){
