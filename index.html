@@ -664,7 +664,7 @@ ch_stop:['Berhenti','Stop','그만하기'],ch_stop_conf:['Padam cabaran ini dan 
 ch_again:['Ulang 40 hari lagi','Do another 40 days','40일 다시 하기'],ch_back:['Cabaran','Challenges','챌린지'],ch_none:['Belum ada cabaran. Mulakan satu amalan baharu atau amalan yang anda nak pulun selama 40 hari.','No challenges yet. Start a new deed, or one you want to push for 40 days.','아직 챌린지가 없어요. 새로 시작하거나 집중하고 싶은 실천을 40일간 해보세요.'],ch_finished:['Selesai','Completed','완료'],
 rc_t:['Khas Ramadan','Ramadan Specials','라마단 전용'],rc_lock:['{0} hari lagi','{0} days to go','{0}일 남음'],rc_pre:['Persediaan · {0} hari lagi','Preparation · {0} days to go','준비 · {0}일 남음'],rc_ram:['Ramadan ke-{0}','Ramadan day {0}','라마단 {0}일차'],
 rc_d0:['Dibuka sendiri apabila Ramadan bermula ({0}). Matlamat boleh diisi dari 1 Rejab.','Opens by itself when Ramadan starts ({0}). Goals open from 1 Rajab.','라마단이 시작되면 자동으로 열려요 ({0}). 목표는 라자브 1일부터 열려요.'],
-rc_d1:['Sediakan Matlamat Ramadan dan lihat pelan khatam 90 juzuk dari sekarang.','Set your Ramadan goals and preview the 90-juz khatam plan now.','지금부터 라마단 목표를 세우고 90주즈 하탐 계획을 미리 보세요.'],rc_d2:['Semua fungsi Ramadan dibuka. 10 Malam Terakhir dibuka dari malam ke-21.','All Ramadan features are open. The Last 10 Nights open from night 21.','모든 라마단 기능이 열렸어요. 마지막 10일 밤은 21일째부터.'],
+rc_d1:['Sediakan Matlamat Ramadan dari sekarang. Khatam dibuka pada 1 Ramadan.','Set your Ramadan goals from now. Khatam opens on 1 Ramadan.','지금부터 라마단 목표를 세우세요. 하탐은 라마단 1일에 열려요.'],rc_d2:['Semua fungsi Ramadan dibuka. 10 Malam Terakhir dibuka dari malam ke-21.','All Ramadan features are open. The Last 10 Nights open from night 21.','모든 라마단 기능이 열렸어요. 마지막 10일 밤은 21일째부터.'],
 rc_u1:['Dibuka 1 Ramadan','Opens 1 Ramadan','라마단 1일에 열림'],rc_u2:['Dibuka 1 Rejab','Opens 1 Rajab','라자브 1일에 열림'],rc_u3:['Dibuka 21 Ramadan','Opens 21 Ramadan','라마단 21일에 열림'],
 rc_s_goals:['{0}/12 diisi','{0}/12 filled','{0}/12 작성'],rc_s_kh:['Pratonton pelan','Plan preview','계획 미리보기'],rc_s_kh2:['Pelan khatam','Khatam plan','하탐 계획'],rc_s_l10:['Panduan 10 malam','10-night guide','10일 밤 안내'],
 rc_arch:['Lihat arkib Ramadan {0}','View Ramadan {0} archive','라마단 {0} 기록 보기'],arc_t:['Arkib Ramadan','Ramadan archive','라마단 기록'],
@@ -2199,7 +2199,7 @@ function chalGo(id){
   if(!khFeat()&&true){state.ui.tab='c';state.ui.info='';}else{state.ui.tab='i';state.ui.info='chal';}
   save();render();window.scrollTo(0,0);
 }
-function khFeat(){return cfg().rf==='always'||kindOf(viewDate())!=='biasa';}
+function khFeat(){return cfg().rf==='always'||kindOf(viewDate())==='ram';}
 function curTabs(){return [['h','tab_h','lantern'],['m','tab_m','grid'],khFeat()?['k','tab_k','book']:['c','tab_c','target'],['d','tab_d','heart'],['i','tab_i','moon']];}
 function chalBar(pct){
   var w=el('div',{style:'margin:10px 0 4px;position:relative'},el('div',{class:'bar',style:'margin:0'},el('i',{style:'width:'+pct+'%;background:var(--gold)'})));
@@ -2318,7 +2318,7 @@ function chalView(infoMode){
 /* ===================== KHAS RAMADAN (Info) ===================== */
 function ramOpen(){
   var k=kindOf(viewDate()),al=cfg().rf==='always';
-  return {g:al||k==='pre'||k==='ram',kh:al||k==='pre'||k==='ram',l10:al||(k==='ram'&&curDay()>=21),k:k};
+  return {g:al||k==='pre'||k==='ram',kh:al||k==='ram',l10:al||(k==='ram'&&curDay()>=21),k:k};
 }
 function ramCard(){
   var o=ramOpen(),t=today(),nxt=ramStartAfter(t),days=Math.max(0,diffDays(t,nxt));
