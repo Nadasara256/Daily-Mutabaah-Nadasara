@@ -345,6 +345,22 @@ button.chi{display:block;width:100%;text-align:left}
 .tile .sb{font-size:10.5px;color:var(--mut);line-height:1.25}
 .tile.lk{opacity:.55}.tile.lk .ic{background:var(--soft);color:var(--mut)}
 
+/* ===== Jadual banyak ===== */
+.swc{position:absolute;right:12px;top:12px;border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:700}
+.rad{width:22px;height:22px;border-radius:50%;border:2px solid var(--box);display:grid;place-items:center;flex:none}
+.rad.on{border-color:var(--pri)}.rad i{width:11px;height:11px;border-radius:50%;background:var(--pri)}
+.ropt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none}
+.ropt b{font-size:14.5px}
+.scc{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.scc.on{border:2px solid var(--pri);background:var(--pri-t);padding:9px 11px}
+.scc .radb{border:0;background:none;padding:6px 2px;flex:none}
+.scc .scb{flex:1;min-width:0;border:0;background:none;text-align:left;padding:0}
+.shn{font-style:normal;font-size:10.5px;font-weight:700;color:var(--pri)}
+.stg{display:flex;flex-wrap:wrap;gap:4px}.stg span{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mut)}.stg span.on{background:var(--gold-t);color:var(--gold-d)}
+.chrow{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
+.chrow .chp{flex:none;white-space:nowrap;margin:0}
+.chp.on{border-color:var(--pri);background:var(--pri-t);color:var(--pri)}
+
 </style>
 </head>
 <body>
@@ -668,7 +684,18 @@ rc_d1:['Sediakan Matlamat Ramadan dari sekarang. Khatam dibuka pada 1 Ramadan.',
 rc_u1:['Dibuka 1 Ramadan','Opens 1 Ramadan','라마단 1일에 열림'],rc_u2:['Dibuka 1 Rejab','Opens 1 Rajab','라자브 1일에 열림'],rc_u3:['Dibuka 21 Ramadan','Opens 21 Ramadan','라마단 21일에 열림'],
 rc_s_goals:['{0}/12 diisi','{0}/12 filled','{0}/12 작성'],rc_s_kh:['Pratonton pelan','Plan preview','계획 미리보기'],rc_s_kh2:['Pelan khatam','Khatam plan','하탐 계획'],rc_s_l10:['Panduan 10 malam','10-night guide','10일 밤 안내'],
 rc_arch:['Lihat arkib Ramadan {0}','View Ramadan {0} archive','라마단 {0} 기록 보기'],arc_t:['Arkib Ramadan','Ramadan archive','라마단 기록'],
-set_rf:['Fungsi Ramadan','Ramadan features','라마단 기능'],rf_auto:['Auto (ikut musim)','Auto (by season)','자동 (시즌에 맞춰)'],rf_all:['Sentiasa tunjuk','Always show','항상 표시']
+set_rf:['Fungsi Ramadan','Ramadan features','라마단 기능'],rf_auto:['Auto (ikut musim)','Auto (by season)','자동 (시즌에 맞춰)'],rf_all:['Sentiasa tunjuk','Always show','항상 표시'],
+s_maghrib:['Maghrib','Maghrib','마그립'],
+sc_biasa:['Jadual Biasa','Regular schedule','일반 일정'],sc_ram:['Jadual Ramadan','Ramadan schedule','라마단 일정'],sc_cnt:['{0} jadual','{0} schedules','일정 {0}개'],sc_n:['{0} aktiviti','{0} activities','활동 {0}개'],
+sc_now:['Sekarang · {0}','Now · {0}','지금 · {0}'],sc_auto:['Auto','Auto','자동'],sc_lock:['Dikunci','Pinned','고정'],sc_pick:['Pilih sendiri','Choose myself','직접 선택'],
+sc_disp:['Paparan di muka Info','Shown on the Info page','정보 화면에 표시'],sc_auto_d:['Auto memilih jadual yang sepadan dengan mod semasa (Biasa / Persediaan / Ramadan) dan hari (kerja / hujung minggu).','Auto picks the schedule that matches the current mode (Regular / Preparation / Ramadan) and day (weekday / weekend).','자동은 현재 모드(일반/준비/라마단)와 요일(평일/주말)에 맞는 일정을 골라요.'],
+sc_auto_s:['Ikut mod & hari · sekarang: {0}','By mode & day · now: {0}','모드·요일에 맞춤 · 지금: {0}'],sc_uses:['Hari ini ({0} · {1}) guna','Today ({0} · {1}) uses','오늘({0} · {1}) 사용'],sc_locked:['Dikunci pada','Pinned to','고정된 일정'],
+sc_shown:['DIPAPARKAN','SHOWN','표시 중'],sc_new:['Jadual baharu','New schedule','새 일정'],sc_name:['Nama jadual','Schedule name','일정 이름'],sc_start:['Mula dengan','Start with','시작 방식'],sc_empty:['Kosong','Empty','비우기'],sc_copy:['Salin jadual','Copy a schedule','일정 복사'],
+sc_use:['Digunakan semasa (untuk mod Auto)','Used during (for Auto mode)','사용 시기 (자동 모드)'],sc_days:['Hari','Days','요일'],sc_d_a:['Setiap hari','Every day','매일'],sc_d_w:['Hari bekerja','Weekdays','평일'],sc_d_e:['Sabtu–Ahad','Sat–Sun','토–일'],
+kind_b:['Biasa','Regular','일반'],kind_p:['Persediaan','Preparation','준비'],kind_r:['Ramadan','Ramadan','라마단'],
+sc_pin:['Papar terus di muka Info (kunci pilihan)','Show on Info page (pin it)','정보 화면에 고정'],sc_edit:['Edit nama & tetapan','Edit name & settings','이름·설정 수정'],sc_dup:['Salin','Duplicate','복제'],sc_copy_s:['(salinan)','(copy)','(복사)'],
+sc_quick:['Jadual di muka Info','Schedule on Info page','정보 화면 일정'],sc_manage:['Urus jadual','Manage schedules','일정 관리'],sc_done:['Siap','Done','완료'],sc_del_conf:['Padam jadual "{0}"?','Delete schedule "{0}"?','"{0}" 일정을 삭제할까요?'],
+sc_mode_req:['Pilih sekurang-kurangnya satu mod','Choose at least one mode','모드를 하나 이상 선택하세요'],sc_max:['Maksimum 8 jadual','Maximum 8 schedules','일정은 최대 8개'],sc_none:['Belum ada aktiviti.','No activities yet.','아직 활동이 없어요.']
 };
 
 (function(){
@@ -749,16 +776,21 @@ function defItems(){return [
 function defMo(){return ['qiam','sahur','istighfar','selawat','qabl','badi','tilawah','tarawih','witir','sedekah','dzikir','combo','duha','kahfi','lalai'];}
 function uid(){return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function z30(){var a=[];for(var i=0;i<30;i++)a.push(0);return a;}
+function Dn(k,lg){var a=D[k];return a?a[lg||0]:k;}
+function mkScs(ram,lg){
+  var b=[['05:45','s_subuh'],['08:00','s_duha'],['09:00','s_work'],['13:20','s_zohor'],['16:40','s_asar'],['19:20','s_maghrib'],['20:30','s_isyak'],['22:30','s_mulk'],['23:00','s_tidur']].map(function(r,i){return {id:'b'+i,tm:r[0],k:r[1],t:''};});
+  return {list:[{id:'sc_b',n:Dn('sc_biasa',lg),md:{b:1,p:1,r:0},dy:'a',items:b},{id:'sc_r',n:Dn('sc_ram',lg),md:{b:0,p:0,r:1},dy:'a',items:ram}],sel:'auto'};
+}
 function defState(){
   var sch=[['03:00','s_qiam'],['04:30','s_sahur'],['05:45','s_subuh'],['08:00','s_duha'],['09:00','s_work'],['13:20','s_zohor'],['16:40','s_asar'],['19:15','s_iftar'],['20:30','s_isyak'],['22:30','s_mulk'],['23:00','s_tidur']]
     .map(function(r,i){return {id:'s'+i,tm:r[0],k:r[1],t:''};});
   var goals=[];for(var g=0;g<12;g++)goals.push({id:'g'+g,t:'',done:0});
   var l10=[];for(var l=1;l<=10;l++)l10.push({id:'l'+l,k:'l10_'+l,t:''});
   return {v:1,
-    ui:{tab:'h',day:0,dayAt:'',lang:'ms',theme:'auto',sfx:'on',vol:'med',kv:'list',info:'',vdate:'',vdateAt:'',cd:'',mhs:'',mhsAt:'',yr:0},
+    ui:{tab:'h',day:0,dayAt:'',lang:'ms',theme:'auto',sfx:'on',vol:'med',kv:'list',info:'',vdate:'',vdateAt:'',cd:'',sc:'',mhs:'',mhsAt:'',yr:0},
     cfg:{start:'2027-02-08',days:30,mode:'auto',rf:'auto',hadj:0,sea:{s6:1,bd:1,imk:1,z10:1,ar:1,as:1},name:'',huff:''},
     items:defItems(),mo:defMo(),log:{},kh:[z30(),z30(),z30()],khn:{},
-    sch:sch,goals:goals,l10:l10,pre:{items:defPItems(),log:{},qada:{rem:0,done:0}},core:{log:{},muh:{},plan:{on:0,start:''},badges:{}},arch:{},chal:{list:[]},outfit:[{id:'o1',a:1,b:10,t:''},{id:'o2',a:11,b:20,t:''},{id:'o3',a:21,b:30,t:''}],
+    scs:mkScs(sch,0),goals:goals,l10:l10,pre:{items:defPItems(),log:{},qada:{rem:0,done:0}},core:{log:{},muh:{},plan:{on:0,start:''},badges:{}},arch:{},chal:{list:[]},outfit:[{id:'o1',a:1,b:10,t:''},{id:'o2',a:11,b:20,t:''},{id:'o3',a:21,b:30,t:''}],
     meta:{lastBackup:0}};
 }
 function clone(o){return JSON.parse(JSON.stringify(o));}
@@ -772,7 +804,12 @@ function normalize(s){
   if(!Array.isArray(s.mo))s.mo=d.mo;
   if(!Array.isArray(s.kh)||s.kh.length!==3)s.kh=d.kh;
   s.kh=s.kh.map(function(a){a=Array.isArray(a)?a.slice(0,30):[];while(a.length<30)a.push(0);return a;});
-  ['sch','goals','l10','outfit'].forEach(function(k){if(!Array.isArray(s[k]))s[k]=d[k];});
+  if(!s.scs||!Array.isArray(s.scs.list)){var li=Array.isArray(s.sch)?s.sch:null,lg=({ms:0,en:1,ko:2})[s.ui.lang]||0;s.scs=mkScs(li||d.scs.list[1].items,lg);}
+  delete s.sch;
+  s.scs.list=s.scs.list.filter(function(c){return c&&typeof c==='object'&&c.id&&Array.isArray(c.items);}).map(function(c){return {id:String(c.id),n:String(c.n||'').slice(0,40),md:Object.assign({b:0,p:0,r:0},c.md||{}),dy:(c.dy==='w'||c.dy==='e')?c.dy:'a',items:c.items.filter(function(x){return x&&x.id&&/^\d{1,2}:\d{2}$/.test(x.tm||'');})};});
+  if(!s.scs.list.length)s.scs=d.scs;
+  s.scs.sel=(s.scs.sel==='auto'||s.scs.list.some(function(c){return c.id===s.scs.sel;}))?s.scs.sel:'auto';
+  ['goals','l10','outfit'].forEach(function(k){if(!Array.isArray(s[k]))s[k]=d[k];});
   s.cfg.days=s.cfg.days===29?29:30;
   s.cfg.mode=(s.cfg.mode==='pre'||s.cfg.mode==='ram'||s.cfg.mode==='biasa')?s.cfg.mode:'auto';
   s.cfg.hadj=clamp(parseInt(s.cfg.hadj,10)||0,-1,1);s.cfg.sea=Object.assign(d.cfg.sea,s.cfg.sea||{});
@@ -1194,33 +1231,23 @@ function doaView(){
 /* ---------- INFO ---------- */
 function toMin(t){var p=(t||'0:0').split(':');return (+p[0]||0)*60+(+p[1]||0);}
 function schText(x){return x.t||(x.k?T(x.k):'');}
-function nowBlock(){
-  var list=state.sch.slice().sort(function(a,b){return toMin(a.tm)-toMin(b.tm);});
-  var now=new Date(),m=now.getHours()*60+now.getMinutes(),cur=null,nx=null;
-  list.forEach(function(x){if(toMin(x.tm)<=m)cur=x;});
-  for(var i=0;i<list.length;i++){if(toMin(list[i].tm)>m){nx=list[i];break;}}
-  return {cur:cur,nx:nx};
-}
 function backBtn(){return el('button',{class:'back',onclick:function(){state.ui.info='';save();render();window.scrollTo(0,0);}},icon('left'),T('tab_i'));}
 function infoView(){
   var v=state.ui.info;
   if(v==='chal')return chalView(true);if(v==='arc')return arcView();if(v==='strk')return strkView();if(v==='yr')return yrView();if(v==='plan')return planView();if(v==='ach')return achView();
   if(v==='sch')return schView();if(v==='goals')return goalsView();if(v==='l10')return l10View();
-  var root=el('div'),nb=nowBlock();
-  var now=el('div',{class:'card now'},el('span',{text:T('i_now')}));
-  if(nb.cur){now.append(el('b',{text:schText(nb.cur)}),el('span',{text:nb.cur.tm+(nb.nx?'  →  '+nb.nx.tm+' '+schText(nb.nx):'')}));}
-  else if(nb.nx){now.append(el('b',{text:schText(nb.nx)}),el('span',{text:nb.nx.tm}));}
-  else now.append(el('b',{text:T('i_nonext')}));
+  var root=el('div');
+  var now=nowCard();
   root.append(now);
   root.append(el('h4',{class:'subh',text:T('i_year')}));
   var tiles=el('div',{class:'tiles'});
-  function tile(cls,ic,label,fn){tiles.append(el('button',{class:'tile '+cls,onclick:fn},el('span',{class:'ic'},icon(ic)),el('b',{text:label})));}
+  function tile(cls,ic,label,fn,sub){tiles.append(el('button',{class:'tile '+cls,onclick:fn},el('span',{class:'ic'},icon(ic)),el('b',{text:label}),sub?el('span',{class:'sb',text:sub}):null));}
   tile('','cal',T('i_yr'),function(){goInfo('yr');});
   tile('t3','target',T('i_strk'),function(){goInfo('strk');});
   tile('t2','heart',T('i_ch'),function(){state.ui.cd='';goInfo('chal');});
   tile('t5','star',T('i_plan'),function(){goInfo('plan');});
   tile('t3','star',T('i_ach'),function(){goInfo('ach');});
-  tile('','clock',T('i_sch'),function(){goInfo('sch');});
+  tile('','clock',T('i_sch'),function(){state.ui.sc='';goInfo('sch');},T('sc_cnt',state.scs.list.length));
   tile('t5','gear',T('i_set'),openSettings);
   tile('','save',T('i_bak'),openBackup);
   root.append(tiles,ramCard());
@@ -1250,24 +1277,6 @@ function listSheet(title,fields,onSave,onDel,initial){
   });
 }
 function withUndo(msg,fn){var snap=JSON.stringify(state);fn();SFX.del();save(true);render();toast(msg,T('undo'),function(){state=JSON.parse(snap);save(true);render();});}
-function schView(){
-  var root=el('div'),nb=nowBlock();
-  root.append(backBtn());
-  root.append(el('div',{class:'ch'},el('div',{class:'ic',style:'background:var(--pri-t);color:var(--pri)'},icon('clock')),el('h2',{text:T('i_sch')})));
-  var c=el('div',{class:'card'});
-  state.sch.slice().sort(function(a,b){return toMin(a.tm)-toMin(b.tm);}).forEach(function(x){
-    c.append(el('button',{class:'li'+(nb.cur&&nb.cur.id===x.id?' cur':''),onclick:function(){editSch(x);}},el('span',{class:'tm',text:x.tm}),el('span',{class:'tx',text:schText(x)}),icon('pen')));
-  });
-  root.append(c,el('button',{class:'btn ghost full',onclick:function(){editSch(null);}},icon('plus'),T('sch_add')));
-  return root;
-}
-function editSch(x){
-  var isNew=!x;if(isNew)x={id:uid(),tm:'12:00',k:'',t:''};
-  listSheet(T('i_sch'),function(box){var tm=field(box,T('sch_time'),'time',x.tm),tx=field(box,T('sch_text'),'text',schText(x));return {tm:tm,tx:tx};},
-    function(f){if(!f.tm.value)return T('sch_time');if(!f.tx.value.trim())return T('sch_text');x.tm=f.tm.value;if(f.tx.value.trim()!==schText(x)){x.t=f.tx.value.trim();}
-      if(isNew)state.sch.push(x);return '';},
-    isNew?null:function(){withUndo(T('del'),function(){state.sch=state.sch.filter(function(y){return y!==x;});});});
-}
 function goalsView(){
   var root=el('div');root.append(backBtn());
   var dn=state.goals.filter(function(g){return g.done;}).length;
@@ -2343,6 +2352,139 @@ function arcView(){
       el('div',{class:'stats',style:'margin:10px 0 0'},el('div',{class:'stat'},el('b',{text:String(a.rec)}),el('span',{text:T('yr_ram')})),el('div',{class:'stat'},el('b',{text:pctTxt(a.avg)}),el('span',{text:T('yr_avg')})),el('div',{class:'stat'},el('b',{text:String(Math.floor(a.juz/30))}),el('span',{text:T('yr_khatam')})))));
   });
   return root;
+}
+
+/* ===================== JADUAL HARIAN (banyak jadual) ===================== */
+function toMin(t){var p=(t||'0:0').split(':');return (+p[0]||0)*60+(+p[1]||0);}
+function schText(x){return x.t||(x.k?T(x.k):'');}
+function scById(id){return state.scs.list.filter(function(c){return c.id===id;})[0]||null;}
+function scAuto(){
+  var k={biasa:'b',pre:'p',ram:'r'}[kindOf(today())],dw=parse(today()).getDay(),we=dw===0||dw===6,best=null,bs=-1;
+  state.scs.list.forEach(function(c){
+    if(!c.md[k])return;
+    var sc=1;if(c.dy==='w'){if(we)return;sc=2;}else if(c.dy==='e'){if(!we)return;sc=2;}
+    if(sc>bs){bs=sc;best=c;}
+  });
+  return best||state.scs.list[0];
+}
+function scActive(){return state.scs.sel!=='auto'&&scById(state.scs.sel)||scAuto();}
+function nowBlock(){
+  var list=scActive().items.slice().sort(function(a,b){return toMin(a.tm)-toMin(b.tm);});
+  var now=new Date(),m=now.getHours()*60+now.getMinutes(),cur=null,nx=null;
+  list.forEach(function(x){if(toMin(x.tm)<=m)cur=x;});
+  for(var i=0;i<list.length;i++){if(toMin(list[i].tm)>m){nx=list[i];break;}}
+  return {cur:cur,nx:nx};
+}
+function nowCard(){
+  var nb=nowBlock(),ac=scActive(),now=el('div',{class:'card now',style:'position:relative'},el('span',{text:T('sc_now',ac.n)}));
+  if(nb.cur){now.append(el('b',{text:schText(nb.cur)}),el('span',{text:nb.cur.tm+(nb.nx?'  →  '+nb.nx.tm+' '+schText(nb.nx):'')}));}
+  else if(nb.nx){now.append(el('b',{text:schText(nb.nx)}),el('span',{text:nb.nx.tm}));}
+  else now.append(el('b',{text:T('i_nonext')}));
+  now.append(el('button',{class:'swc','data-ns':'','aria-label':T('sc_quick'),onclick:schQuick,text:(state.scs.sel==='auto'?T('sc_auto'):T('sc_lock'))+' ⇅'}));
+  return now;
+}
+function radioEl(on){return el('span',{class:'rad'+(on?' on':'')},on?el('i'):null);}
+function schQuick(){
+  openSheet(function(box,close,refresh){
+    box.append(el('h3',{text:T('sc_quick')}));
+    function opt(id,name,sub){
+      var on=state.scs.sel===id;
+      box.append(el('button',{class:'ropt','data-ns':'',onclick:function(){state.scs.sel=id;SFX.tap();save(true);render();refresh();}},radioEl(on),el('div',{style:'flex:1;text-align:left'},el('b',{text:name}),el('div',{class:'small muted',text:sub}))));
+    }
+    opt('auto',T('sc_auto'),T('sc_auto_s',scAuto().n));
+    state.scs.list.forEach(function(c){opt(c.id,c.n,T('sc_n',c.items.length));});
+    box.append(el('div',{class:'acts'},el('button',{class:'btn',text:T('sc_manage'),onclick:function(){close();state.ui.sc='';state.ui.tab='i';goInfo('sch');}}),el('button',{class:'btn pri',text:T('sc_done'),onclick:close})));
+  });
+}
+function scTags(c){
+  var w=el('div',{class:'stg'});
+  [['b','kind_b'],['p','kind_p'],['r','kind_r']].forEach(function(x){if(c.md[x[0]])w.append(el('span',{class:'on',text:T(x[1])}));});
+  w.append(el('span',{text:T('sc_d_'+c.dy)}));return w;
+}
+function schView(){
+  var root=el('div'),id=state.ui.sc,c=id&&scById(id);
+  if(c)return schDetail(c);
+  root.append(backBtn(),icHead('clock',T('i_sch')));
+  var auto=state.scs.sel==='auto',ac=scActive(),dn=parse(today()).getDay();
+  var card=el('div',{class:'card'},el('b',{style:'font-size:14px',text:T('sc_disp')}));
+  card.append(el('div',{class:'seg',style:'margin:8px 0 6px'},
+    el('button',{class:auto?'on':'','data-ns':'',text:T('sc_auto'),onclick:function(){state.scs.sel='auto';save(true);render();}}),
+    el('button',{class:auto?'':'on','data-ns':'',text:T('sc_pick'),onclick:function(){if(auto)state.scs.sel=ac.id;save(true);render();}})));
+  card.append(el('div',{class:'small muted',style:'line-height:1.5',text:T('sc_auto_d')}));
+  card.append(el('div',{class:'now',style:'margin-top:10px;border-radius:12px;padding:9px 12px'},el('span',{text:auto?T('sc_uses',fmtD(today(),{weekday:'long'}),T('kind_'+kindOf(today()))):T('sc_locked')}),el('b',{style:'font-size:15px',text:ac.n})));
+  root.append(card);
+  state.scs.list.forEach(function(x){
+    var on=x.id===ac.id;
+    root.append(el('div',{class:'scc'+(on?' on':'')},
+      el('button',{class:'radb','data-ns':'','aria-label':x.n,onclick:function(){state.scs.sel=x.id;SFX.tap();save(true);render();}},radioEl(on)),
+      el('button',{class:'scb','data-ns':'',onclick:function(){state.ui.sc=x.id;save();render();window.scrollTo(0,0);}},
+        el('div',{class:'row',style:'gap:6px;justify-content:flex-start'},el('b',{style:'font-size:14.5px',text:x.n}),on?el('em',{class:'shn',text:T('sc_shown')}):null),
+        el('div',{class:'small muted',style:'margin:2px 0 4px',text:T('sc_n',x.items.length)}),scTags(x)),
+      el('span',{style:'color:var(--mut)'},icon('pen'))));
+  });
+  root.append(el('button',{class:'btn ghost full',onclick:function(){scSheet(null);}},icon('plus'),T('sc_new')));
+  return root;
+}
+function schDetail(c){
+  var root=el('div'),nb=nowBlock(),isAct=scActive()===c;
+  root.append(el('button',{class:'back',onclick:function(){state.ui.sc='';save();render();window.scrollTo(0,0);}},icon('left'),T('i_sch')),icHead('clock',c.n));
+  var chips=el('div',{class:'chrow'});
+  state.scs.list.forEach(function(x){chips.append(el('button',{class:'chp'+(x===c?' on':''),'data-ns':'',text:x.n,onclick:function(){state.ui.sc=x.id;save();render();}}));});
+  root.append(chips);
+  var lc=el('div',{class:'card',style:'padding-top:6px'});
+  c.items.slice().sort(function(a,b){return toMin(a.tm)-toMin(b.tm);}).forEach(function(x){
+    lc.append(el('button',{class:'li'+(isAct&&nb.cur&&nb.cur.id===x.id?' cur':''),onclick:function(){editSch(c,x);}},el('span',{class:'tm',text:x.tm}),el('span',{class:'tx',text:schText(x)}),icon('pen')));
+  });
+  if(!c.items.length)lc.append(el('p',{class:'small muted',style:'padding:10px 4px',text:T('sc_none')}));
+  root.append(lc,el('button',{class:'btn ghost full',onclick:function(){editSch(c,null);}},icon('plus'),T('sch_add')));
+  var br=el('div',{class:'row',style:'margin-top:8px;gap:8px'},
+    el('button',{class:'btn',style:'flex:1',text:T('sc_edit'),onclick:function(){scSheet(c);}}),
+    el('button',{class:'btn',style:'flex:1',text:T('sc_dup'),onclick:function(){
+      if(state.scs.list.length>=8){toast(T('sc_max'));return;}
+      var n=JSON.parse(JSON.stringify(c));n.id=uid();n.n=(c.n+' '+T('sc_copy_s')).slice(0,40);state.scs.list.push(n);state.ui.sc=n.id;SFX.ok();save(true);render();}}));
+  if(state.scs.list.length>1)br.append(el('button',{class:'btn bad',style:'flex:1',text:T('del'),onclick:function(){
+    confirmSheet(T('sc_del_conf',c.n),T('del'),function(){state.scs.list=state.scs.list.filter(function(y){return y!==c;});if(state.scs.sel===c.id)state.scs.sel='auto';state.ui.sc='';save(true);render();},true);}}));
+  root.append(br);return root;
+}
+function editSch(c,x){
+  var isNew=!x;if(isNew)x={id:uid(),tm:'12:00',k:'',t:''};
+  listSheet(T('i_sch'),function(box){var tm=field(box,T('sch_time'),'time',x.tm),tx=field(box,T('sch_text'),'text',schText(x));return {tm:tm,tx:tx};},
+    function(f){if(!f.tm.value)return T('sch_time');if(!f.tx.value.trim())return T('sch_text');x.tm=f.tm.value;if(f.tx.value.trim()!==schText(x)){x.t=f.tx.value.trim();}
+      if(isNew)c.items.push(x);return '';},
+    isNew?null:function(){withUndo(T('del'),function(){c.items=c.items.filter(function(y){return y!==x;});});});
+}
+function scSheet(c){
+  var isNew=!c;
+  openSheet(function(box,close){
+    box.append(el('h3',{text:T(isNew?'sc_new':'sc_edit')}));
+    var nm=field(box,T('sc_name'),'text',isNew?'':c.n);
+    var from='',md=isNew?{b:1,p:1,r:0}:Object.assign({},c.md),dy=isNew?'a':c.dy,pin=!isNew&&state.scs.sel===c.id;
+    if(isNew){
+      var sg=el('div',{class:'seg',style:'margin:0 0 8px'}),chw=el('div',{class:'chrow',style:'flex-wrap:wrap'});
+      function dr(){sg.textContent='';[['',T('sc_empty')],['x',T('sc_copy')]].forEach(function(o){sg.append(el('button',{type:'button','data-ns':'',class:(o[0]==='x')===(from!=='')?'on':'',text:o[1],onclick:function(){from=o[0]==='x'?(from||state.scs.list[0].id):'';dr();}}));});
+        chw.textContent='';if(from)state.scs.list.forEach(function(x){chw.append(el('button',{type:'button',class:'chp'+(x.id===from?' on':''),'data-ns':'',text:x.n,onclick:function(){from=x.id;dr();}}));});}
+      dr();box.append(el('div',{class:'fld'},el('label',{text:T('sc_start')}),sg,chw));
+    }
+    var mw=el('div',{class:'chrow',style:'flex-wrap:wrap'});
+    function mr(){mw.textContent='';[['b','kind_b'],['p','kind_p'],['r','kind_r']].forEach(function(x){mw.append(el('button',{type:'button',class:'chp'+(md[x[0]]?' on':''),'data-ns':'',text:T(x[1]),onclick:function(){md[x[0]]=md[x[0]]?0:1;mr();}}));});}
+    mr();box.append(el('div',{class:'fld'},el('label',{text:T('sc_use')}),mw));
+    var dw=el('div',{class:'seg',style:'margin:0'});
+    function dd(){dw.textContent='';['a','w','e'].forEach(function(k){dw.append(el('button',{type:'button','data-ns':'',class:dy===k?'on':'',text:T('sc_d_'+k),onclick:function(){dy=k;dd();}}));});}
+    dd();box.append(el('div',{class:'fld'},el('label',{text:T('sc_days')}),dw));
+    var pw=el('div',{class:'sr'},el('span',{class:'tx',text:T('sc_pin')}),el('button',{class:'sw'+(pin?' on':''),type:'button',role:'switch','aria-checked':pin?'true':'false','aria-label':T('sc_pin'),'data-ns':'',onclick:function(){pin=!pin;this.className='sw'+(pin?' on':'');this.setAttribute('aria-checked',pin?'true':'false');}}));
+    box.append(pw);
+    var err=el('div',{class:'err'});box.append(err);
+    box.append(el('div',{class:'acts'},el('button',{class:'btn',text:T('cancel'),onclick:close}),el('button',{class:'btn pri',text:T('save'),onclick:function(){
+      var name=nm.value.trim().slice(0,40);if(!name){err.textContent=T('sc_name');return;}
+      if(!md.b&&!md.p&&!md.r){err.textContent=T('sc_mode_req');return;}
+      if(isNew){
+        if(state.scs.list.length>=8){err.textContent=T('sc_max');return;}
+        var src=from&&scById(from),n={id:uid(),n:name,md:md,dy:dy,items:src?JSON.parse(JSON.stringify(src.items)):[]};
+        n.items.forEach(function(it){it.id=uid();});state.scs.list.push(n);c=n;state.ui.sc=n.id;SFX.ok();
+      }else{c.n=name;c.md=md;c.dy=dy;}
+      state.scs.sel=pin?c.id:(state.scs.sel===c.id?'auto':state.scs.sel);
+      close();save(true);render();}})));
+  });
 }
 
 /* ---------- shell ---------- */
