@@ -361,6 +361,8 @@ button.chi{display:block;width:100%;text-align:left}
 .chrow .chp{flex:none;white-space:nowrap;margin:0}
 .chp.on{border-color:var(--pri);background:var(--pri-t);color:var(--pri)}
 
+.mt button.c.zr{color:var(--mut);opacity:.6;font-size:12px}
+
 </style>
 </head>
 <body>
@@ -1886,12 +1888,17 @@ function mhsRange(){
 }
 function mhsGo(iso){state.ui.mhs=iso;state.ui.mhsAt=today();mwScroll=null;mwReset=true;save();render();}
 function isRamMonth(mr){return mr.m===9&&mr.start===cfg().start&&mr.len===cfg().days;}
+function zeroFrom(t){
+  var m=t;
+  [state.core.log,state.pre.log].forEach(function(l){Object.keys(l||{}).forEach(function(k){if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&k<m)m=k;});});
+  return m;
+}
 function cCell(iso,id,t){
   var sk=coreSkip(iso,id),lab=T('core_'+id)+' '+iso,td=iso===t?'td':'';
   if(iso>t&&!sk)return el('td',{class:td},el('button',{class:'c dis',disabled:true,'aria-label':lab},'·'));
   if(sk){return el('td',{class:td},el('button',{class:'c '+(sk==='uz'?'uz':'dis'),disabled:true,'aria-label':lab},sk==='uz'?'–':'·'));}
   var tier=ctier(iso,id),cls='c',h=null,txt='',oc;
-  if(id==='selawat'){var n=cget(iso,'sc');if(n){txt=fmtK(n);cls+=' t'+tier;if(!tier)cls+=' nb';}oc=function(){coreCountSheet(iso);};}
+  if(id==='selawat'){var n=cget(iso,'sc');if(n){txt=fmtK(n);cls+=' t'+tier;if(!tier)cls+=' nb';}else if(iso<=t&&iso>=zeroFrom(t)){txt='0';cls+=' zr';}oc=function(){coreCountSheet(iso);};}
   else{
     if(tier){cls+=' t'+tier;h=icon('check');}
     oc=function(){var nx=id==='puasa'?(tier?0:2):(tier+1)%4;coreSet(iso,id,nx);};
@@ -1912,7 +1919,7 @@ function pCell(it,iso,t){
   }
   if(iso>t)return el('td',{class:td},el('button',{class:'c dis',disabled:true,'aria-label':lab},'·'));
   var oc;
-  if(it.ty==='n'){var v=pval(iso,it.id);if(v){txt=fmtK(v);cls+=v>=it.tg?' ok':' nb';}oc=function(){pCountSheet(iso,it);};}
+  if(it.ty==='n'){var v=pval(iso,it.id);if(v){txt=fmtK(v);cls+=v>=it.tg?' ok':' nb';}else if(iso<=t&&iso>=zeroFrom(t)){txt='0';cls+=' zr';}oc=function(){pCountSheet(iso,it);};}
   else{
     var x=pval(iso,it.id);
     if(x===1){cls+=' ok';h=icon('check');}else if(x===-1){cls+=' no';h=icon('x');}
