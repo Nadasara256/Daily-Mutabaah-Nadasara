@@ -527,8 +527,8 @@ sasaran:['Sasaran','Target','목표'],
 steps:['+{0}','+{0}','+{0}'],
 uzur:['Mod uzur','Excused mode','우즈르 모드'],
 uzurN:['Mod uzur · hari ke-{0}','Excused mode · day {0}','우즈르 모드 · {0}일째'],
-uzurSub:['Hari ini tidak dikira tertinggal. Item solat dikelabukan.','Today isn\'t counted as missed. Prayer items are greyed out.','오늘은 누락으로 세지 않아요. 예배 항목은 회색으로 표시돼요.'],
-uzurOffSub:['Hidupkan jika tidak solat hari ini. Hari itu tidak dikira tertinggal.','Turn on if you are not praying today. The day isn\'t counted as missed.','오늘 예배를 하지 않는 날이면 켜세요. 누락으로 세지 않아요.'],
+uzurSub:['Hari ini tidak dikira tertinggal. Item solat dikelabukan. Uzur sambung setiap hari sehingga anda matikan.','Today isn\'t counted as missed. Prayer items are greyed out. Excused mode continues every day until you switch it off.','오늘은 누락으로 세지 않아요. 예배 항목은 회색으로 표시돼요. 끌 때까지 매일 자동으로 이어져요.'],
+uzurOffSub:['Hidupkan pada hari uzur bermula. Hari-hari seterusnya auto sambung sehingga anda matikan pada hari anda kembali solat.','Turn on the day your excused period starts. It continues automatically each day until you switch it off on the day you pray again.','우즈르가 시작되는 날 켜세요. 다시 예배하는 날 끌 때까지 매일 자동으로 이어져요.'],
 tilTunda:['Tilawah ditangguh','Recitation postponed','낭송 연기'],
 tilTundaSub:['Sasaran hari ini dianjak ke hari lain. Cadangan: {0} juz sehari selama {1} hari.','Today\'s target moves to other days. Suggestion: {0} juz a day for {1} days.','오늘 목표를 다른 날로 옮겨요. 제안: {1}일 동안 하루 {0}주즈.'],
 alt:['Amalan ganti','Alternative deeds','대체 실천'],
@@ -599,7 +599,7 @@ ed_up:['Naik','Up','위로'],ed_dn:['Turun','Down','아래로'],
 about_t:['Ramadan Planner untuk telefon, berfungsi tanpa internet. Semua data disimpan dalam telefon ini sahaja.','A Ramadan planner for your phone that works without internet. All data stays on this phone.','인터넷 없이 쓰는 휴대폰용 라마단 플래너예요. 모든 데이터는 이 휴대폰에만 저장돼요.'],
 credit:['© 2026 @nadasara256. All rights reserved.','© 2026 @nadasara256. All rights reserved.','© 2026 @nadasara256. All rights reserved.'],
 g1:['Ketik petak untuk tanda amalan. Satu tanda sahaja: Harian dan Mutabaah berkongsi data yang sama.','Tap a box to tick a deed. One tick only: Daily and Mutabaah share the same data.','칸을 눌러 실천을 체크하세요. 한 번만 체크하면 일일과 무타바아가 같은 데이터를 써요.'],
-g2:['Mod uzur: hidupkan pada hari yang tidak solat. Hari itu tidak dikira tertinggal dan item solat dikelabukan.','Excused mode: turn it on on days you are not praying. The day isn\'t counted as missed and prayer items are greyed out.','우즈르 모드: 예배를 하지 않는 날에 켜세요. 그날은 누락으로 세지 않고 예배 항목은 회색이 돼요.'],
+g2:['Mod uzur: hidupkan pada hari uzur bermula. Hari-hari seterusnya auto sambung sehingga anda matikan pada hari anda kembali solat. Hari uzur tidak dikira tertinggal dan item solat dikelabukan.','Excused mode: turn it on the day your period starts. It continues automatically each day until you switch it off on the day you pray again. Excused days aren\'t counted as missed and prayer items are greyed out.','우즈르 모드: 시작하는 날 켜세요. 다시 예배하는 날 끌 때까지 매일 자동으로 이어져요. 우즈르 날은 누락으로 세지 않고 예배 항목은 회색이 돼요.'],
 g3:['Mutabaah: ketik petak untuk tukar ✓ → ✗ → kosong. Petak “T” bermaksud Tahajud sahaja.','Mutabaah: tap a cell to cycle ✓ → ✗ → blank. A “T” cell means Tahajjud only.','무타바아: 칸을 누르면 ✓ → ✗ → 빈칸으로 바뀌어요. “T”는 타하줏만 했다는 뜻이에요.'],
 g4:['Khatam: setiap juz ada 3 bulatan untuk 3 khatam. Peta Jalan menunjukkan 3 juz sehari.','Khatam: each juz has 3 circles for 3 khatams. The Roadmap shows 3 juz a day.','하탐: 각 주즈에 3번의 하탐을 위한 원이 3개 있어요. 로드맵은 하루 3주즈를 보여줘요.'],
 g5:['Tetapan: tukar tarikh 1 Ramadan, bahasa, bunyi dan senarai amalan. Simpan fail sandaran selalu.','Settings: change the 1 Ramadan date, language, sound and deed list. Save a backup file regularly.','설정: 라마단 1일 날짜, 언어, 소리, 실천 목록을 바꿀 수 있어요. 백업 파일을 자주 저장하세요.'],
@@ -792,7 +792,7 @@ function defState(){
     ui:{tab:'h',day:0,dayAt:'',lang:'ms',theme:'auto',sfx:'on',vol:'med',kv:'list',info:'',vdate:'',vdateAt:'',cd:'',sc:'',mhs:'',mhsAt:'',yr:0},
     cfg:{start:'2027-02-08',days:30,mode:'auto',rf:'auto',hadj:0,sea:{s6:1,bd:1,imk:1,z10:1,ar:1,as:1},name:'',huff:''},
     items:defItems(),mo:defMo(),log:{},kh:[z30(),z30(),z30()],khn:{},
-    scs:mkScs(sch,0),goals:goals,l10:l10,pre:{items:defPItems(),log:{},qada:{rem:0,done:0}},core:{log:{},muh:{},plan:{on:0,start:''},badges:{}},arch:{},chal:{list:[]},outfit:[{id:'o1',a:1,b:10,t:''},{id:'o2',a:11,b:20,t:''},{id:'o3',a:21,b:30,t:''}],
+    scs:mkScs(sch,0),goals:goals,l10:l10,pre:{items:defPItems(),log:{},qada:{rem:0,done:0}},core:{log:{},muh:{},plan:{on:0,start:''},badges:{}},arch:{},uzr:[],chal:{list:[]},outfit:[{id:'o1',a:1,b:10,t:''},{id:'o2',a:11,b:20,t:''},{id:'o3',a:21,b:30,t:''}],
     meta:{lastBackup:0}};
 }
 function clone(o){return JSON.parse(JSON.stringify(o));}
@@ -826,6 +826,7 @@ function normalize(s){
   s.core.log=s.core.log&&typeof s.core.log==='object'?s.core.log:{};s.core.muh=s.core.muh&&typeof s.core.muh==='object'?s.core.muh:{};
   s.core.plan=Object.assign({on:0,start:''},s.core.plan||{});s.core.badges=s.core.badges&&typeof s.core.badges==='object'?s.core.badges:{};
   if(!s.arch||typeof s.arch!=='object')s.arch={};
+  s.uzr=(Array.isArray(s.uzr)?s.uzr:[]).filter(function(x){return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.a)&&(x.b===null||/^\d{4}-\d{2}-\d{2}$/.test(x.b))&&(x.b===null||x.b>=x.a);}).slice(0,400).map(function(x){return {a:x.a,b:x.b};});
   s.cfg.rf=s.cfg.rf==='always'?'always':'auto';
   if(!s.chal||!Array.isArray(s.chal.list))s.chal={list:[]};
   s.chal.list=s.chal.list.filter(function(c){return c&&typeof c==='object'&&c.id&&/^\d{4}-\d{2}-\d{2}$/.test(c.s);}).slice(0,12).map(function(c){return {id:String(c.id),n:String(c.n||'').slice(0,60),s:c.s,r:c.r==='k'?'k':'t',nt:String(c.nt||''),log:c.log&&typeof c.log==='object'?c.log:{},end:String(c.end||'')};});
@@ -901,7 +902,7 @@ function confirmSheet(msg,okLabel,fn,danger){
 function LG(d){var l=state.log[d];if(!l){l=state.log[d]={v:{},uz:0,note:'',q:{a:0,p:0},alt:{}};}if(!l.v)l.v={};if(!l.q)l.q={a:0,p:0};if(!l.alt)l.alt={};return l;}
 function val(d,id){var l=state.log[d];return l&&l.v&&l.v[id]||0;}
 function setVal(d,id,x){var l=LG(d);if(!x)delete l.v[id];else l.v[id]=x;}
-function isUz(d){var l=state.log[d];return !!(l&&l.uz);}
+function isUz(d){var l=state.log[d];return !!(l&&l.uz)||uzCover(dateOf(d));}
 function itemById(id){for(var i=0;i<state.items.length;i++)if(state.items[i].id===id)return state.items[i];return null;}
 function itemName(it){if(it.n)return it.n;return D['i_'+it.id]?T('i_'+it.id):it.id;}
 function skipped(it,d){if(it.us&&isUz(d))return true;if(it.fri&&!isFri(d))return true;return false;}
@@ -984,7 +985,7 @@ function countSheet(d,it){
   });
 }
 function setUz(d,on){
-  var b=hStats(d).pct;LG(d).uz=on?1:0;on?SFX.confirm():SFX.tap();save(true);render();
+  uzSet(dateOf(d),on);on?SFX.confirm():SFX.tap();save(true);render();
 }
 function uzStreak(d){var n=0;while(d>=1&&isUz(d)){n++;d--;}return n;}
 function jumpSheet(){
@@ -1128,7 +1129,7 @@ function mCell(it,d,tdReal){
   }
   return el('td',{class:d===tdReal?'td':''},el('button',{class:cls,'data-ns':'','aria-label':lab,onclick:onclick},h||txt));
 }
-function hasAny(d){var l=state.log[d];return !!(l&&(Object.keys(l.v||{}).length||juzOnDay(d)||l.uz));}
+function hasAny(d){var l=state.log[d];return !!(l&&(Object.keys(l.v||{}).length||juzOnDay(d)||l.uz))||uzCover(dateOf(d));}
 /* ---------- KHATAM ---------- */
 function khatamView(){
   var root=el('div'),cd=curDay(),kv=state.ui.kv;
@@ -1530,8 +1531,36 @@ function ctier(iso,id){
   if(id==='selawat'){var n=cget(iso,'sc');return n>=CORE_TH[2]?3:n>=CORE_TH[1]?2:n>=CORE_TH[0]?1:0;}
   return cget(iso,id);
 }
+/* Uzur periods: switching on today starts an open-ended period that continues every day until it is switched off.
+   Past/future days are marked one day at a time. x={a,b}; b===null means 'until today'. */
+function uzCover(iso){var r=state.uzr||[];for(var i=0;i<r.length;i++){var x=r[i];if(x.a<=iso&&(x.b?iso<=x.b:iso<=today()))return true;}return false;}
+function uzClearFlag(iso){var l=state.pre.log[iso];if(l)l.uz=0;if(inRam(iso)){var d=diffDays(cfg().start,iso)+1,g=state.log[d];if(g)g.uz=0;}}
+function uzSet(iso,on){
+  var t=today(),r=state.uzr;
+  uzClearFlag(iso);
+  if(on){
+    if(uzCover(iso))return;
+    var prev=addDays(iso,-1),x=null,i;
+    for(i=0;i<r.length;i++)if(r[i].b===prev){x=r[i];break;}
+    if(x){x.b=iso===t?null:iso;}else{x={a:iso,b:iso===t?null:iso};r.push(x);}
+    if(x.b){var nx=addDays(iso,1);for(i=0;i<r.length;i++)if(r[i]!==x&&r[i].a===nx){x.b=r[i].b;r.splice(i,1);break;}}
+  }else{
+    for(var k=0;k<r.length;k++){
+      var y=r[k];
+      if(!(y.a<=iso&&(y.b?iso<=y.b:iso<=t)))continue;
+      var parts=[];
+      if(iso>y.a)parts.push({a:y.a,b:addDays(iso,-1)});
+      if(y.b===null){if(iso<t)parts.push({a:addDays(iso,1),b:null});}
+      else if(iso<y.b)parts.push({a:addDays(iso,1),b:y.b});
+      r.splice.apply(r,[k,1].concat(parts));
+      break;
+    }
+  }
+  r.sort(function(p,q){return p.a<q.a?-1:1;});
+}
 function cuz(iso){
   var l=state.pre.log[iso];if(l&&l.uz)return true;
+  if(uzCover(iso))return true;
   if(inRam(iso)){var d=diffDays(cfg().start,iso)+1;return isUz(d);}
   return false;
 }
@@ -1682,7 +1711,7 @@ function pCountSheet(iso,it){
 }
 function pSetUz(iso,on){
   if(inRam(iso)){setUz(diffDays(cfg().start,iso)+1,on);return;}
-  PL(iso).uz=on?1:0;on?SFX.confirm():SFX.tap();save(true);render();
+  uzSet(iso,on);on?SFX.confirm():SFX.tap();save(true);render();
 }
 function pStreakUz(iso){var n=0;while(n<60&&cuz(iso)){n++;iso=addDays(iso,-1);}return n;}
 /* percentage of a day for Mutabaah (date based) */
@@ -1693,7 +1722,7 @@ function dPct(iso){
   state.pre.items.forEach(function(it){if(!it.m||pSkipped(it,iso))return;tot++;sum+=pItemScore(it,iso);});
   return tot?sum/tot:null;
 }
-function dHasAny(iso){var l=state.pre.log[iso];return !!(hasCoreRec(state.core.log[iso])||(l&&(Object.keys(l.v||{}).length||l.uz)));}
+function dHasAny(iso){var l=state.pre.log[iso];return !!(hasCoreRec(state.core.log[iso])||(l&&(Object.keys(l.v||{}).length||l.uz))||uzCover(iso));}
 function dayScore(iso){
   if(iso>today())return null;
   if(inRam(iso)){var d=diffDays(cfg().start,iso)+1;return (hasAny(d)||dHasAny(iso))?mDayPct(d):null;}
